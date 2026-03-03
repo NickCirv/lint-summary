@@ -1,0 +1,27 @@
+{
+  "name": "lint-summary",
+  "version": "1.0.0",
+  "description": "Beautiful ESLint, TSC, and Biome reports. Groups by rule, top offenders, trend tracking.",
+  "type": "module",
+  "bin": {
+    "lint-summary": "./index.js",
+    "lints": "./index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "developer-tools",
+    "cli",
+    "nodejs",
+    "zero-dependencies",
+    "eslint",
+    "linting",
+    "code-quality"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NickCirv/lint-summary"
+  }
+}
