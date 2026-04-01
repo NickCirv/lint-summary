@@ -1,3 +1,5 @@
+![Banner](banner.svg)
+
 # lint-summary
 > Beautiful ESLint, TSC, and Biome reports. Groups by rule, top offenders, trend tracking.
 
