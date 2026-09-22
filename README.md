@@ -1,67 +1,67 @@
-<div align="center">
+![lint-summary — Nicholas Ashkar repository collection](assets/nicholas-ashkar/banner.png)
 
 # lint-summary
 
-**Readable ESLint, TSC, and Biome reports — grouped by rule, ranked by severity, with run-to-run trend tracking.**
+Group local linter findings into a readable report with saved run history.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue?labelColor=0B0A09)](LICENSE)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen?labelColor=0B0A09)](package.json)
-[![Node](https://img.shields.io/badge/node-%3E%3D18-339933?labelColor=0B0A09)](package.json)
 
-</div>
-
-## Install
-
-```bash
-npx github:NickCirv/lint-summary
-```
-
-## Usage
-
-```bash
-# Auto-detect linter and show report
-npx github:NickCirv/lint-summary
-
-# Fix fixable issues, then report
-npx github:NickCirv/lint-summary --fix
-
-# Target a specific path, group by file, exit 1 in CI
-npx github:NickCirv/lint-summary --path src/ --ci --threshold errors:0,warnings:50
-```
-
-```
-lint-summary · ESLINT · src/
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Overview: 41 errors · 23 warnings · 18 files
-
-Top Violations:
-  no-console                ████████████   23    fixable ✓
-  no-unused-vars            █████████░░░   18    fixable ✓
-  prefer-const              ██████░░░░░░   12    fixable ✓
-
-Worst Files:
-  src/legacy/api.js           14 violations
-  src/utils/helpers.js         9 violations
-
-Trend: ↓ 12 fewer errors than last run ✓
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-```
-
-| Flag | Description |
-|------|-------------|
-| `--linter eslint\|tsc\|biome` | Explicit linter (auto-detected from project if omitted) |
-| `--path <dir>` | Run on a specific path (default: `.`) |
-| `--fix` | Auto-fix fixable issues, then re-analyze |
-| `--only-errors` | Hide warnings from output |
-| `--group-by rule\|file` | Group results by rule or file (default: `rule`) |
-| `--format json\|table\|minimal` | Output format (default: `table`) |
-| `--ci` | Exit 1 if any errors found |
-| `--threshold errors:N,warnings:N` | Exit 1 if thresholds exceeded |
+<a id="usage"></a>
 
 ## What it does
 
-lint-summary runs your existing linter (ESLint, TSC, or Biome — auto-detected from your project) and reformats the output into a ranked, bar-chart-style report. Violations are grouped by rule with fixability flags, worst files are surfaced at a glance, and each run is diffed against the previous one so you can see whether the codebase is getting cleaner or noisier over time.
+Runs ESLint, TypeScript or Biome through npx, normalizes findings and reports by rule/file with optional thresholds. --fix asks supported tools to modify files. See the pinned [implementation](https://github.com/NickCirv/lint-summary/blob/fea03ab2b944921c3827042e734b74adfc6e99fb/index.js).
 
----
-<sub>Zero dependencies · Node 18+ · MIT · by <a href="https://github.com/NickCirv">NickCirv</a></sub>
+
+<a id="install"></a>
+
+## Quickstart
+
+Node requirement from the inspected manifest: **`>=20`**. Install and configure the intended linter in the target project first. Runs write a local history file; --fix also changes source.
+
+The following example is **source-inspected, not executed**. It uses a pinned checkout; npm package publication is not assumed. Replace project paths or provide the stated input fixtures before running it.
+
+```bash
+git clone https://github.com/NickCirv/lint-summary.git
+cd lint-summary
+git checkout fea03ab2b944921c3827042e734b74adfc6e99fb
+npm install --ignore-scripts
+node index.js --linter eslint --path src --format json
+```
+
+Dependencies are installed with lifecycle scripts disabled in this recipe. Read the package scripts before enabling any lifecycle step required by your environment.
+
+## Usage and reference
+
+`lint-summary` | `lints` are the executable names declared by the package. [Command reference](docs/REFERENCE.md) covers source-backed options and entry points.
+
+| Control | Behavior in the inspected implementation |
+| --- | --- |
+| `--linter NAME` | Choose eslint, tsc or biome |
+| `--path PATH` | Select target for tools that accept it |
+| `--fix` | Allow linter fixes |
+| `--ci` | Fail reported errors |
+| `--threshold TEXT` | Set error/warning limits |
+
+## Limits and operational notes
+
+npx can fetch packages when a tool is absent. The TypeScript branch runs tsc --noEmit for the project rather than applying --path as a file scope. Report parsing depends on the selected tool output version.
+
+## Development
+
+No runtime checks were executed for this documentation review. The committed smoke test checks entrypoint JavaScript syntax; it does not exercise the command behavior.
+
+| Script | Declared command |
+| --- | --- |
+| `test` | `node --test` |
+
+Work from the pinned source, keep changes focused, and reproduce the affected behavior with a small fixture before proposing a change. Existing contribution and security policies remain authoritative where present.
+
+## Research and status
+
+[Research record](docs/RESEARCH.md) identifies the inspected revision, source evidence, documentation disposition and verification gaps. Static inspection supports the descriptions here; runtime behavior, dependency installation and current hosted services remain unverified.
+
+## License and author
+
+[License](https://github.com/NickCirv/lint-summary/blob/fea03ab2b944921c3827042e734b74adfc6e99fb/LICENSE)
+
+[Nicholas Ashkar](https://nicholashkar.com) · Applied AI, systems and consulting.
